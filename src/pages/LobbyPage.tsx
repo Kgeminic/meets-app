@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   createLocalTracks,
   createLocalVideoTrack,
@@ -6,8 +6,8 @@ import {
 } from "twilio-video";
 
 import { LobbyButtons, ParticipantAvatar } from "../components";
-import { TwilioContext } from "../context/TwilioContext";
-import { useClassNames } from "../hooks/useClassNames";
+import { useTwilioContext } from "../context";
+import { useClassNames } from "../hooks";
 
 const LobbyPage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -17,7 +17,7 @@ const LobbyPage = () => {
     saveVideoSettings,
     getAudioSettings,
     getVideoSettings,
-  } = useContext(TwilioContext);
+  } = useTwilioContext();
   const [videoTrack, setVideoTrack] = useState<LocalVideoTrack | null>(null);
   const classNames = useClassNames();
 
